@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay: Nearby communication without the internet</title>
+  <meta name="description" content="Relay is an offline-first Android app for messaging, calls, file transfer and synced media between nearby devices. No accounts, no servers, no internet.">
+  <meta name="theme-color" content="#0c1014">
+  <meta property="og:title" content="Relay: Nearby communication without the internet">
+  <meta property="og:description" content="Chat, call, share files and watch together with devices nearby. No accounts. No cloud. No internet.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/relay-icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shared SVG icon sprite (no emoji, no icon fonts) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wifi-direct" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-lan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 14l3 3 3-3M12 10v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0012 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="Relay home">
+    <img src="assets/relay-icon.png" alt="" width="32" height="32">
+    <span>Relay</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#transports">Transports</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="topbar-actions">
+    <a class="btn btn-ghost btn-sm" href="https://github.com/itspabel/Relay" target="_blank" rel="noopener">
+      <svg class="ico"><use href="#i-github"/></svg> Source
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span class="dot"></span> Android &middot; v1.0.0 &middot; In development</p>
+    <h1>Stay connected.<br><em>No internet</em> required.</h1>
+    <p class="lead">Relay turns nearby Android phones and tablets into a private network. Message, call, share files and watch together without accounts, servers or mobile data.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/itspabel/Relay/releases/latest" target="_blank" rel="noopener">
+        Download releases <svg class="ico"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#how">See how it connects</a>
+    </div>
+    <ul class="hero-tags" aria-label="Key facts">
+      <li>No phone number</li>
+      <li>No email</li>
+      <li>No cloud</li>
+      <li>Android 7.0+</li>
+    </ul>
+  </div>
+
+  <div class="hero-visual reveal" aria-hidden="true">
+    <svg class="mesh" viewBox="0 0 480 480" role="img">
+      <title>Diagram of nearby devices linked by local radios</title>
+      <circle class="ring r1" cx="240" cy="240" r="96"/>
+      <circle class="ring r2" cx="240" cy="240" r="156"/>
+      <circle class="ring r3" cx="240" cy="240" r="216"/>
+      <g class="links">
+        <line x1="240" y1="240" x2="92" y2="118"/>
+        <line x1="240" y1="240" x2="402" y2="108"/>
+        <line x1="240" y1="240" x2="410" y2="332"/>
+        <line x1="240" y1="240" x2="118" y2="372"/>
+        <line class="link-soft" x1="92" y1="118" x2="402" y2="108"/>
+        <line class="link-soft" x1="118" y1="372" x2="410" y2="332"/>
+      </g>
+      <g class="node node-peer"><circle cx="92" cy="118" r="20"/><text x="92" y="123">AM</text></g>
+      <g class="node node-peer"><circle cx="402" cy="108" r="20"/><text x="402" y="113">RK</text></g>
+      <g class="node node-peer"><circle cx="410" cy="332" r="20"/><text x="410" y="337">SN</text></g>
+      <g class="node node-peer"><circle cx="118" cy="372" r="20"/><text x="118" y="377">JL</text></g>
+      <g class="node node-core"><circle cx="240" cy="240" r="30"/><circle class="pulse" cx="240" cy="240" r="30"/><image href="assets/relay-icon.png" x="222" y="222" width="36" height="36"/></g>
+    </svg>
+    <div class="float-card fc-1">
+      <svg class="ico"><use href="#i-qr"/></svg>
+      <div><strong>Pair in one scan</strong><span>Single-use token, expires in 2:00</span></div>
+    </div>
+    <div class="float-card fc-2">
+      <svg class="ico"><use href="#i-shield"/></svg>
+      <div><strong>Verified</strong><span>Code 482 916 matches</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT STRIP -->
+<section class="strip" aria-label="Supported connection paths">
+  <div class="strip-track">
+    <span><svg class="ico"><use href="#i-bt"/></svg>Bluetooth Classic</span>
+    <span><svg class="ico"><use href="#i-bt"/></svg>BLE</span>
+    <span><svg class="ico"><use href="#i-wifi-direct"/></svg>Wi-Fi Direct</span>
+    <span><svg class="ico"><use href="#i-lan"/></svg>Same Wi-Fi LAN</span>
+    <span><svg class="ico"><use href="#i-lan"/></svg>Hotspot</span>
+    <span><svg class="ico"><use href="#i-qr"/></svg>QR handshake</span>
+    <span><svg class="ico"><use href="#i-bt"/></svg>Bluetooth Classic</span>
+    <span><svg class="ico"><use href="#i-bt"/></svg>BLE</span>
+    <span><svg class="ico"><use href="#i-wifi-direct"/></svg>Wi-Fi Direct</span>
+    <span><svg class="ico"><use href="#i-lan"/></svg>Same Wi-Fi LAN</span>
+    <span><svg class="ico"><use href="#i-lan"/></svg>Hotspot</span>
+    <span><svg class="ico"><use href="#i-qr"/></svg>QR handshake</span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-head reveal">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps from unknown to connected.</h2>
+  </div>
+  <ol class="steps">
+    <li class="step reveal">
+      <span class="step-num">01</span>
+      <h3>Create a local identity</h3>
+      <p>Pick a display name and an avatar: a geometric monogram or a photo from the Android picker. Your identity lives on the device, backed by an Android Keystore fingerprint.</p>
+    </li>
+    <li class="step reveal">
+      <span class="step-num">02</span>
+      <h3>Find or scan</h3>
+      <p>Relay searches nearby radios for real Relay devices. Or scan a time-limited QR code on the other phone. Each code works once and then expires.</p>
+    </li>
+    <li class="step reveal">
+      <span class="step-num">03</span>
+      <h3>Confirm and talk</h3>
+      <p>Check the 6-digit verification code on both screens. Once they match, chat, call, send files or start a shared playback room.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- PAIRING DEMO -->
+<section class="section pair" id="pair">
+  <div class="pair-grid">
+    <div class="reveal">
+      <p class="eyebrow">Pairing</p>
+      <h2>A QR code that forgets itself.</h2>
+      <p class="muted">Pairing and transfer codes carry a token that expires after 1, 2 or 5 minutes, and dies the moment it is used. A replayed or self-scanned code is rejected.</p>
+      <div class="seg" role="radiogroup" aria-label="Code lifetime">
+        <button type="button" role="radio" aria-checked="false" data-secs="60">1 min</button>
+        <button type="button" role="radio" aria-checked="true" data-secs="120">2 min</button>
+        <button type="button" role="radio" aria-checked="false" data-secs="300">5 min</button>
+      </div>
+    </div>
+    <div class="pair-card reveal" id="pairCard">
+      <div class="pair-qr" id="pairQr" aria-hidden="true"></div>
+      <div class="pair-meta">
+        <div>
+          <span class="label">Expires in</span>
+          <strong class="timer" id="pairTimer" aria-live="polite">02:00</strong>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="pairRegen">
+          <svg class="ico"><use href="#i-plus"/></svg> Regenerate
+        </button>
+      </div>
+      <p class="pair-note" id="pairNote">Demo only. This card does not contain a real token.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-head reveal">
+    <p class="eyebrow">Features</p>
+    <h2>Everything you need, nothing that phones home.</h2>
+  </div>
+  <div class="bento">
+    <article class="tile tile-wide reveal">
+      <svg class="ico ico-lg"><use href="#i-chat"/></svg>
+      <h3>Offline chat</h3>
+      <p>Peer-to-peer conversations stored in local Room. Messages queue and deliver when the other device comes back in range.</p>
+    </article>
+    <article class="tile reveal">
+      <svg class="ico ico-lg"><use href="#i-call"/></svg>
+      <h3>Local calls</h3>
+      <p>Audio and video sessions with connected peers. No signalling server, and call history stays on the device.</p>
+    </article>
+    <article class="tile reveal">
+      <svg class="ico ico-lg"><use href="#i-file"/></svg>
+      <h3>File transfer</h3>
+      <p>Pick individual files, stage a queue, and watch progress. Received files land in Downloads/Relay.</p>
+    </article>
+    <article class="tile tile-wide reveal">
+      <svg class="ico ico-lg"><use href="#i-play"/></svg>
+      <h3>Together mode</h3>
+      <p>Host or join a synced room over local Wi-Fi or Wi-Fi Direct. Play a song or a video and everyone stays in step.</p>
+    </article>
+    <article class="tile reveal">
+      <svg class="ico ico-lg"><use href="#i-key"/></svg>
+      <h3>Trusted peers</h3>
+      <p>Trust, disconnect or remove any paired device. Stored locally and never synced anywhere.</p>
+    </article>
+  </div>
+</section>
+
+<!-- TRANSPORTS -->
+<section class="section" id="transports">
+  <div class="split">
+    <div class="section-head reveal">
+      <p class="eyebrow">Discovery</p>
+      <h2>Searches every radio at once.</h2>
+      <p class="muted">Relay listens across Bluetooth, Wi-Fi Direct and the local network together. The app shows live status for each radio and the permissions it needs, so you always know why a device is or isn't found.</p>
+    </div>
+    <div class="transport-list">
+      <div class="t-row reveal"><svg class="ico"><use href="#i-bt"/></svg><div><strong>Bluetooth Classic and BLE</strong><span>Identity exchange over GATT. Not suited to video streaming.</span></div></div>
+      <div class="t-row reveal"><svg class="ico"><use href="#i-wifi-direct"/></svg><div><strong>Wi-Fi Direct</strong><span>Peer and DNS-SD service discovery for faster transfers.</span></div></div>
+      <div class="t-row reveal"><svg class="ico"><use href="#i-lan"/></svg><div><strong>Same Wi-Fi or hotspot</strong><span>mDNS plus a UDP beacon fallback on the local network.</span></div></div>
+      <div class="t-row reveal"><svg class="ico"><use href="#i-qr"/></svg><div><strong>Manual endpoint</strong><span>Enter an IP and port for advanced setups.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="section privacy" id="privacy">
+  <div class="section-head reveal">
+    <p class="eyebrow">Privacy by design</p>
+    <h2>What Relay does not ask for.</h2>
+  </div>
+  <div class="deny-grid">
+    <div class="deny reveal"><span>No</span> account or sign-up</div>
+    <div class="deny reveal"><span>No</span> phone number or email</div>
+    <div class="deny reveal"><span>No</span> cloud sync or servers</div>
+    <div class="deny reveal"><span>No</span> broad storage permission</div>
+    <div class="deny reveal"><span>No</span> fake or invented peers</div>
+    <div class="deny reveal"><span>No</span> keys ever leave the device</div>
+  </div>
+  <p class="privacy-note reveal"><svg class="ico"><use href="#i-shield"/></svg> Relay asks for the camera only when you start scanning, and picks individual files through Android's own picker.</p>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-head reveal">
+    <p class="eyebrow">Questions</p>
+    <h2>Good to know before you install.</h2>
+  </div>
+  <div class="faq">
+    <details class="reveal">
+      <summary>How far can Relay reach?</summary>
+      <p>Relay is built for nearby communication, not long distance. Devices need a supported connection path such as Bluetooth, Wi-Fi Direct, or the same Wi-Fi or hotspot.</p>
+    </details>
+    <details class="reveal">
+      <summary>Does it work on Android 7 and newer?</summary>
+      <p>Yes. The minimum is Android 7.0 (API 24) and the target is Android 16 (API 36).</p>
+    </details>
+    <details class="reveal">
+      <summary>Is group calling or video sync smooth?</summary>
+      <p>It depends on network quality and device performance. Bluetooth is not suitable for synchronized video streaming.</p>
+    </details>
+    <details class="reveal">
+      <summary>Can I share streaming service content?</summary>
+      <p>No. DRM-protected content from subscription streaming services is not intended for Together Mode.</p>
+    </details>
+    <details class="reveal">
+      <summary>How do I know the APK is genuine?</summary>
+      <p>Download only from the official GitHub Releases page. Check the package name <code>com.pabel.relay</code> and the version before installing.</p>
+    </details>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section final" id="download">
+  <div class="final-card reveal">
+    <img src="assets/relay-icon.png" alt="" width="72" height="72">
+    <h2>Bring your people back online, without the internet.</h2>
+    <p>Release APKs are published on the official GitHub releases page. Always verify the package name <code>com.pabel.relay</code> before installing.</p>
+    <div class="cta-row cta-center">
+      <a class="btn btn-primary" href="https://github.com/itspabel/Relay/releases/latest" target="_blank" rel="noopener">
+        Go to releases <svg class="ico"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/itspabel/Relay" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-github"/></svg> View source
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand" href="#top"><img src="assets/relay-icon.png" alt="" width="28" height="28"><span>Relay</span></a>
+      <p class="muted small">Nearby communication, without the internet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Developer</h4>
+      <p class="small">Tasfiqul Alam Pabel<br>Independent developer</p>
+      <a href="https://facebook.com/tasfiqulalampabel" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/tasfiqul_alam_pabel" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="footer-col">
+      <h4>Other projects</h4>
+      <p class="small"><strong>Pockeva</strong>, personal finance management.<br><strong>SirErKhata</strong>, offline tuition and student management.</p>
+    </div>
+  </div>
+  <div class="footer-bottom small">
+    <span>&copy; <span id="year">2026</span> Relay. All rights reserved.</span>
+    <span>Source on <a href="https://github.com/itspabel/Relay" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
